@@ -1,0 +1,461 @@
+/* ================================================
+   style.css — Monisha Dhar Personal CV Website
+   Course: CSE 3210 Internet Programming
+   ================================================ */
+
+/* ---------- CSS Variables ---------- */
+:root {
+  --bg:        #faf8f5;
+  --sidebar:   #1a1a2e;
+  --accent:    #c9a96e;
+  --accent2:   #e8d5b0;
+  --text:      #1a1a2e;
+  --muted:     #6b6b80;
+  --white:     #ffffff;
+  --border:    #e0ddd6;
+}
+
+/* ---------- Reset ---------- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* ---------- Body ---------- */
+body {
+  background-color: var(--bg);
+  font-family: 'DM Sans', sans-serif;
+  color: var(--text);
+  min-height: 100vh;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 40px 20px;
+}
+
+/* ---------- CV Wrapper (Two-Column Grid) ---------- */
+.cv-wrapper {
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  max-width: 1000px;
+  width: 100%;
+  background-color: var(--white);
+  box-shadow: 0 20px 80px rgba(26, 26, 46, 0.15);
+  border-radius: 2px;
+  overflow: hidden;
+  animation: fadeUp 0.7s ease both;
+}
+
+/* ---------- Fade-Up Animation ---------- */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ================================================
+   SIDEBAR (Left Column)
+   ================================================ */
+
+.sidebar {
+  background-color: var(--sidebar);
+  color: var(--white);
+  padding: 48px 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 36px;
+}
+
+/* --- Profile Top --- */
+.profile-top {
+  text-align: center;
+}
+
+.profile-photo {
+  width: 110px;
+  height: 110px;
+  border-radius: 50%;
+  background-color: var(--accent2);
+  border: 4px solid var(--accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Playfair Display', serif;
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: var(--sidebar);
+  margin: 0 auto 16px auto;
+}
+
+.profile-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.45rem;
+  font-weight: 700;
+  color: var(--white);
+  line-height: 1.2;
+}
+
+.profile-badge {
+  display: inline-block;
+  margin-top: 10px;
+  padding: 4px 14px;
+  background-color: var(--accent);
+  color: var(--sidebar);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border-radius: 20px;
+}
+
+/* --- Sidebar Sections --- */
+.s-section {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.s-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 0.75rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 14px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid rgba(201, 169, 110, 0.3);
+}
+
+/* --- Contact Items --- */
+.contact-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 10px;
+  font-size: 0.83rem;
+  color: rgba(255, 255, 255, 0.8);
+  line-height: 1.5;
+}
+
+.contact-item .icon {
+  color: var(--accent);
+  font-size: 1rem;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.contact-item a {
+  color: rgba(255, 255, 255, 0.8);
+  text-decoration: none;
+  word-break: break-all;
+  transition: color 0.2s ease;
+}
+
+.contact-item a:hover {
+  color: var(--accent);
+}
+
+/* --- Skill Bars --- */
+.skill-bar-wrap {
+  margin-bottom: 13px;
+}
+
+.skill-label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.82rem;
+  color: rgba(255, 255, 255, 0.85);
+  margin-bottom: 5px;
+}
+
+.skill-bar {
+  height: 5px;
+  background-color: rgba(255, 255, 255, 0.12);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.skill-fill {
+  height: 100%;
+  background-color: var(--accent);
+  border-radius: 3px;
+  animation: growBar 1.2s ease both;
+  animation-delay: 0.5s;
+}
+
+@keyframes growBar {
+  from { width: 0 !important; }
+}
+
+/* --- Language Items --- */
+.lang-item {
+  font-size: 0.84rem;
+  color: rgba(255, 255, 255, 0.8);
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.lang-item::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--accent);
+  flex-shrink: 0;
+}
+
+/* --- Soft Skill Pills --- */
+.soft-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.soft-pill {
+  display: inline-block;
+  padding: 4px 12px;
+  background-color: rgba(201, 169, 110, 0.15);
+  border: 1px solid rgba(201, 169, 110, 0.3);
+  border-radius: 20px;
+  font-size: 0.76rem;
+  color: var(--accent2);
+}
+
+/* ================================================
+   MAIN CONTENT (Right Column)
+   ================================================ */
+
+.main {
+  padding: 48px 44px;
+  display: flex;
+  flex-direction: column;
+  gap: 34px;
+}
+
+/* --- Main Header --- */
+.main-header {
+  border-bottom: 2px solid var(--border);
+  padding-bottom: 24px;
+}
+
+.main-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.1rem;
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1.1;
+}
+
+.main-subtitle {
+  font-size: 0.85rem;
+  color: var(--accent);
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-top: 6px;
+}
+
+.main-university {
+  font-size: 0.82rem;
+  color: var(--muted);
+  margin-top: 3px;
+}
+
+.career-objective {
+  margin-top: 16px;
+  font-size: 0.88rem;
+  color: var(--muted);
+  line-height: 1.8;
+}
+
+/* --- Section Titles --- */
+.m-section {}
+
+.m-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--text);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 18px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.m-title::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background-color: var(--border);
+}
+
+/* --- Education Items --- */
+.edu-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  padding-bottom: 18px;
+  margin-bottom: 18px;
+  border-bottom: 1px solid var(--border);
+}
+
+.edu-item.last {
+  border-bottom: none;
+  padding-bottom: 0;
+  margin-bottom: 0;
+}
+
+.edu-degree {
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: var(--text);
+}
+
+.edu-institute {
+  font-size: 0.82rem;
+  color: var(--muted);
+  margin-top: 3px;
+}
+
+.edu-year {
+  font-size: 0.78rem;
+  color: var(--accent);
+  font-weight: 500;
+  white-space: nowrap;
+  text-align: right;
+  line-height: 1.6;
+}
+
+/* --- Project Cards --- */
+.project-card {
+  background-color: var(--bg);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent);
+  padding: 16px 20px;
+  border-radius: 0 3px 3px 0;
+  margin-bottom: 14px;
+  transition: box-shadow 0.25s ease;
+}
+
+.project-card:last-child {
+  margin-bottom: 0;
+}
+
+.project-card:hover {
+  box-shadow: 0 6px 24px rgba(26, 26, 46, 0.09);
+}
+
+.project-card h4 {
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: var(--text);
+  margin-bottom: 6px;
+}
+
+.project-card p {
+  font-size: 0.83rem;
+  color: var(--muted);
+  line-height: 1.7;
+}
+
+.project-tags {
+  margin-top: 10px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.project-tags span {
+  font-size: 0.72rem;
+  background-color: rgba(201, 169, 110, 0.12);
+  color: #8a6a30;
+  padding: 3px 10px;
+  border-radius: 20px;
+  border: 1px solid rgba(201, 169, 110, 0.25);
+}
+
+/* --- Certification Items --- */
+.cert-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 12px;
+  font-size: 0.86rem;
+  color: var(--text);
+  line-height: 1.6;
+}
+
+.cert-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--accent);
+  flex-shrink: 0;
+  margin-top: 5px;
+}
+
+/* --- Profile Links --- */
+.profile-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.profile-link {
+  display: inline-flex;
+  align-items: center;
+  padding: 9px 20px;
+  background-color: var(--sidebar);
+  color: var(--white);
+  text-decoration: none;
+  font-size: 0.82rem;
+  border-radius: 3px;
+  transition: background-color 0.2s ease;
+}
+
+.profile-link:hover {
+  background-color: var(--accent);
+  color: var(--white);
+}
+
+/* ================================================
+   RESPONSIVE — Mobile View
+   ================================================ */
+
+@media (max-width: 700px) {
+  .cv-wrapper {
+    grid-template-columns: 1fr;
+  }
+
+  .sidebar {
+    padding: 36px 24px;
+  }
+
+  .main {
+    padding: 36px 24px;
+  }
+
+  .main-name {
+    font-size: 1.6rem;
+  }
+
+  .edu-item {
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .edu-year {
+    text-align: left;
+  }
+}
